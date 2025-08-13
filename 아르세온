@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>아르세온 세계관 가이드 </title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap');
+
+        body {
+            background-color: #1a1a2e;
+            color: #dcdde1;
+            font-family: 'Noto Sans KR', sans-serif;
+            padding: 40px 20px;
+        }
+
+        .guide-container {
+            max-width: 900px;
+            margin: auto;
+        }
+        
+        .info-panel {
+            background: #2c2c3e;
+            border: 1px solid #4a4a6a;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        .info-panel h2 {
+            font-size: 1.8em;
+            color: #00c6ff;
+            margin-top: 0;
+            border-bottom: 1px solid #4a4a6a;
+            padding-bottom: 15px;
+        }
+        .info-panel p {
+            line-height: 1.8;
+            font-size: 1.1em;
+        }
+        
+        .ether-table-v2 {
+            width: 100%; border-collapse: separate; border-spacing: 0 5px; margin-top: 20px;
+        }
+        .ether-table-v2 th, .ether-table-v2 td {
+            padding: 15px; text-align: left; border-radius: 5px; vertical-align: middle;
+        }
+        .ether-table-v2 thead th {
+            background: linear-gradient(to right, #00c6ff, #7f7fd5); color: #fff; text-align: center; font-size: 1.1em;
+        }
+        .ether-table-v2 tbody tr {
+            background-color: rgba(255, 255, 255, 0.05); transition: all 0.2s ease-in-out;
+        }
+        .ether-table-v2 tbody tr:hover {
+            background-color: rgba(255, 255, 255, 0.1); transform: scale(1.01);
+        }
+        .rank-icon { font-size: 1.5em; margin-right: 10px; vertical-align: middle; }
+        .rank-mythic { background-color: rgba(252, 163, 17, 0.2); }
+        .rank-legendary { background-color: rgba(155, 89, 182, 0.2); }
+        .rank-unique { background-color: rgba(52, 152, 219, 0.2); }
+        .rank-common { color: #95a5a6; }
+
+        .faction-grid-hover {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .faction-card-hover {
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            border: 1px solid #4a4a6a;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+            transition: all 0.4s ease;
+        }
+        .faction-card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 198, 255, 0.3);
+        }
+        
+        /* --- ▼▼▼ 배경 이미지 어둡게 처리하는 기능으로 수정 ▼▼▼ --- */
+        #basileon-card { background-color: #4a2323; }
+        #basileon-card:hover { background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://i.imgur.com/j5CkZfn.png'); }
+
+        #cheonmyeong-card { background-color: #6a5a23; }
+        #cheonmyeong-card:hover { background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://i.imgur.com/lOyMziV.png'); }
+
+        #changcheon-card { background-color: #234a3b; }
+        #changcheon-card:hover { background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://i.imgur.com/Pfs4Iv5.png'); }
+
+        #terra-card { background-color: #233b4a; }
+        #terra-card:hover { background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://i.imgur.com/aJqiEAH.png'); }
+
+        #karkas-card { background-color: #4a3b23; }
+        #karkas-card:hover { background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://i.imgur.com/9OINs0l.png'); }
+
+        #yuhyeon-card { background-color: #3b234a; }
+        #yuhyeon-card:hover { background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://i.imgur.com/317NT9D.png'); }
+
+        #tenua-card { background-color: #5a5a5a; }
+        #tenua-card:hover { background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://i.imgur.com/eU5SNvs.png'); }
+        
+        #blacktail-card { background-color: #222; }
+        #blacktail-card:hover { background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://i.imgur.com/ByGldpH.png'); }
+
+        #nemesis-card { background-color: #4a2349; }
+        #nemesis-card:hover { background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://i.imgur.com/zv4ZxwS.png'); }
+
+        #gargan-card { background-color: #4a232b; }
+        #gargan-card:hover { background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://i.imgur.com/sgPkYah.png'); }
+        /* --- ▲▲▲ 여기까지 수정되었습니다 ▲▲▲ --- */
+
+
+        .faction-card-hover .title {
+            font-size: 2em;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.9); /* 텍스트 그림자 강화 */
+            text-align: center;
+            width: 100%;
+            transition: opacity 0.4s ease;
+        }
+        
+        .faction-card-hover .description {
+            position: absolute;
+            top:0; bottom: 0; left: 0; right: 0;
+            /* 설명 텍스트의 배경은 이제 필요 없으므로 제거 */
+            background: none;
+            color: #fff;
+            text-shadow: 1px 1px 3px rgba(0,0,0,1); /* 흰 글씨가 잘 보이도록 그림자 추가 */
+            padding: 30px;
+            opacity: 0;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .faction-card-hover:hover .title {
+            opacity: 0;
+        }
+        .faction-card-hover:hover .description {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="guide-container">
+    <div class="info-panel">
+        <h2>아르세온</h2>
+        <p>모든 생명의 가치는 단 하나,심장에 박힌[에테르 코어]의 등급으로 결정되는 무자비한 세계다.</p>
+    </div>
+
+    <div class="info-panel">
+        <h2>힘의 체계: 에테르 코어</h2>
+        <p>모든 생명은 심장에 '에테르 코어'를 지니며, 그 등급이 곧 존재의 가치와 힘을 결정합니다. </p>
+        <table class="ether-table-v2">
+            <thead><tr><th>등급</th><th>서양 명칭</th><th>동양 명칭</th><th>설명</th></tr></thead>
+            <tbody>
+                <tr class="rank-common"><td><span class="rank-icon">⚫️</span>1</td><td>Void Core</td><td>태허공</td><td>에테르가 거의 없는 상태.</td></tr>
+                <tr class="rank-common"><td><span class="rank-icon">⚫️</span>2</td><td>Base Core</td><td>태허초</td><td>기초적인 에테르 감각 발현.</td></tr>
+                <tr><td><span class="rank-icon">⚔️</span>3</td><td>Adept Core</td><td>태허승</td><td>숙련된 전사 및 마법사.</td></tr>
+                <tr><td><span class="rank-icon">✨</span>4</td><td>Elite Core</td><td>태허진</td><td>정예 전투 기술 보유.</td></tr>
+                <tr class="rank-unique"><td><span class="rank-icon">🌟</span>5</td><td>Ascend Core</td><td>태허신</td><td>초월적인 힘을 지닌 존재.</td></tr>
+                <tr class="rank-legendary"><td><span class="rank-icon">👑</span>6</td><td>Zenith Core</td><td>태허극</td><td>신화적인 존재.</td></tr>
+                <tr class="rank-mythic"><td><span class="rank-icon">🏆</span>7</td><td>Mystic Core</td><td>태허원</td><td>전설적인 신의 유산.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="info-panel">
+        <h2>주요 세력 (마우스를 올려 확인)</h2>
+        <div class="faction-grid-hover">
+            <div class="faction-card-hover" id="basileon-card">
+                <h3 class="title">🛡️<br>바실레온 제국</h3>
+                <div class="description"><p>서부 대륙의 최강국. 마법과 군사력을 결합한 절대 군주제 국가.<br>현재 네메시우스 크론을 추적하며 지구군과 접촉 중이다.</p></div>
+            </div>
+            <div class="faction-card-hover" id="cheonmyeong-card">
+                <h3 class="title">🐉<br>천명제국</h3>
+                <div class="description"><p>동부 대륙의 최강국.<br>태허와 정령술을 기반으로 하며, 실권은 원수가 장악한 군부 독재 체제.<br>바실레온과 패권을 다투고 있다.</p></div>
+            </div>
+            <div class="faction-card-hover" id="changcheon-card">
+                <h3 class="title">☯️<br>창천연맹</h3>
+                <div class="description"><p>동부의 독립 연합체.<br>군사력은 낮지만, 최강자급의 은둔 고수들을 보유하고 있어 누구도 섣불리 건드리지 못하고 있다.</p></div>
+            </div>
+            <div class="faction-card-hover" id="terra-card">
+                <h3 class="title">🌍<br>지구군 (TERRA)</h3>
+                <div class="description"><p>차원의 균열을 통해 온 이방인.<br>정복을 노리는 '도미누스'와 공존을 원하는 '아이기스'로 나뉘어 대립 중이다.</p></div>
+            </div>
+             <div class="faction-card-hover" id="karkas-card">
+                <h3 class="title">🐎<br>칼카스 부족 연합</h3>
+                <div class="description"><p>바실레온 제국에 저항하는 기마 부족 세력. '아케론의 손'과 동맹 관계다.</p></div>
+            </div>
+            <div class="faction-card-hover" id="yuhyeon-card">
+                <h3 class="title">🏯<br>유현국</h3>
+                <div class="description"><p>신수 '천룡'의 보호를 받았던 강국이었으나 몰락함.<br>창천연맹과 일부 교류하지만, 대외적으로는 폐쇄적인 정책을 유지하고 있다.</p></div>
+            </div>
+            <div class="faction-card-hover" id="tenua-card">
+                <h3 class="title">⛓️<br>테누아 왕국</h3>
+                <div class="description"><p>바실레온 제국의 감시를 받는 종속국.제국의 마법 연구소로 쓰이고 있다.</p></div>
+            </div>
+             <div class="faction-card-hover" id="blacktail-card">
+                <h3 class="title">🦅<br>블랙테일 용병단</h3>
+                <div class="description"><p>몰락한 테누아 왕국의 생존자들이 모여 결성한 용병단.</p></div>
+            </div>
+            <div class="faction-card-hover" id="nemesis-card">
+                <h3 class="title">😈<br>아케론의 손</h3>
+                <div class="description"><p>모든 사건의 흑막. 비밀 조직. 네메시우스 크론이 이끌고 있다.</p></div>
+            </div>
+            <div class="faction-card-hover" id="gargan-card">
+                <h3 class="title">🔥<br>종말의 용, 가르간</h3>
+                <div class="description"><p>아르세온에 존재하는 모든 마물의 근원이 되는, 태초에 봉인된 고대의 존재.<br>네메시우스 크론이 그의 부활을 노리고 있다.</p></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>    
